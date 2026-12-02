@@ -184,7 +184,7 @@
                             <p class="text-[11px] text-emerald-300/80 truncate">Principal Desk</p>
                         </div>
                     </div>
-                    <a href="{{ route('admin.logout') }}" onclick="return confirm('Are You Sure?')" title="Logout" class="p-2 rounded-lg text-emerald-200 hover:bg-rose-500/20 hover:text-rose-300 transition-colors">
+                    <a href="{{ url('school/login') }}" onclick="return confirm('Are You Sure?')" title="Logout" class="p-2 rounded-lg text-emerald-200 hover:bg-rose-500/20 hover:text-rose-300 transition-colors">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </a>
                 </div>

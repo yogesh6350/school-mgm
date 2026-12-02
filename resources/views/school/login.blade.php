@@ -128,7 +128,7 @@
                     </p>
                 </div>
 
-                <form method="POST" action="{{ route('admin.login') }}"  class="space-y-5">
+                <form method="GET" action="{{ url('school/admin') }}"  class="space-y-5">
                     @csrf
                     <!-- Email Field -->
                     <div>
@@ -144,6 +144,7 @@
                                 class="w-full pl-10 pr-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         </div>
                     </div>
+
                     <!-- Password Field -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
@@ -166,6 +167,7 @@
                             </button>
                         </div>
                     </div>
+
                     <!-- Remember Me -->
                     <div class="flex items-center justify-between pt-1">
                         <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
@@ -173,6 +175,7 @@
                             <span class="text-xs font-semibold text-stone-600">Keep me signed in</span>
                         </label>
                     </div>
+
                     <!-- Submit Button -->
                     <button type="submit" class="btn-3d w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 mt-2">
                         <span>Sign In to Admin Panel</span>
