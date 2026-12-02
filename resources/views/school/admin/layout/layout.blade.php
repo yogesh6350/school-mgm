@@ -132,25 +132,42 @@
                     <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-emerald-300/60 mb-2">Management</p>
                     <ul class="space-y-1">
                         <li>
-                            <a href="{{ route('pages.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
+                            <a href="{{ route('pages.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors {{ request()->routeIs('pages.*') ? 'bg-emerald-700/90 text-white font-semibold shadow-sm' : 'text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium' }}">
                                 <i data-lucide="file-text" class="w-4 h-4"></i>
                                 Page
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('blocks.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
+                            <a href="{{ route('blocks.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors {{ request()->routeIs('blocks.*') ? 'bg-emerald-700/90 text-white font-semibold shadow-sm' : 'text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium' }}">
                                 <i data-lucide="layout-grid" class="w-4 h-4"></i>
                                 Block
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('sliders.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
+                            <a href="{{ route('sliders.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors {{ request()->routeIs('sliders.*') ? 'bg-emerald-700/90 text-white font-semibold shadow-sm' : 'text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium' }}">
                                 <i data-lucide="images" class="w-4 h-4"></i>
                                 Slider
                             </a>
                         </li>
                     </ul>
                 </div>
+
+                <!-- Section Label (Optional) -->
+                <p class="px-3.5 pt-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300/60">
+                    Administration
+                </p>
+
+                <!-- Users Link (Inactive State) -->
+                <a href="{{route('users.index')}}"
+                    class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium transition-colors {{ request()->routeIs('users.*') ? 'bg-emerald-700/90 text-white font-semibold shadow-sm' : 'text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium' }}">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="user-cog" class="w-4 h-4"></i>
+                        Users
+                    </span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-forest-800 text-emerald-300">
+                        8
+                    </span>
+                </a>
 
                 <!-- System -->
                 <div>
@@ -283,7 +300,7 @@
         setTimeout(closeToast, 3000);
     </script>
     @endif
-    
+
 </body>
 
 </html>

@@ -6,6 +6,8 @@ use App\Http\Controllers\SchoolController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\UserController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,3 +29,5 @@ Route::resource('admin/pages', PageController::class);
 Route::resource('admin/blocks', BlockController::class);
 
 Route::resource('admin/sliders', SliderController::class);
+
+Route::resource('admin/users', UserController::class);
