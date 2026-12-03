@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Block;
 use Illuminate\Http\Request;
-// use App\Http\Controllers\Storage;
+use Illuminate\Support\Facades\Storage;
 
 class BlockController extends Controller
 {
