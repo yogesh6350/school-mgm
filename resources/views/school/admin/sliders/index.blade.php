@@ -132,7 +132,7 @@
                             <form action="{{ route('sliders.destroy', $slider->id) }}" method="post">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" title="Delete" class="p-2 rounded-lg bg-campus-bg hover:bg-rose-100 text-stone-600 hover:text-rose-700 transition-colors">
+                                <button type="submit" title="Delete" onclick="return confirm('Are You Sure?')" class="p-2 rounded-lg bg-campus-bg hover:bg-rose-100 text-stone-600 hover:text-rose-700 transition-colors">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
                             </form>

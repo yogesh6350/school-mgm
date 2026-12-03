@@ -130,7 +130,10 @@
                     <p class="text-sm text-stone-500 mt-1">
                         Sign in with your administrator credentials to continue.
                     </p>
+                    <span class="error">{{ session('loginError') }}</span>
                 </div>
+
+                
 
                 <form method="POST" action="{{ route('admin.login') }}"  class="space-y-5" novalidate>
                     @csrf

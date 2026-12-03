@@ -16,9 +16,9 @@ class AuthenticationController extends Controller
         $loginData = $request->except('_token');
 
         if(Auth::attempt($loginData)){
-            return redirect()->route('dashboard');
+            return redirect()->route('dashboard')->with('success', "Welcome Admin Sha.");
         }else{
-            return redirect()->route('login');
+            return redirect()->route('login')->with('loginError', 'Invalid Gmail or Password...');
         }
 
         // dd($loginData);
