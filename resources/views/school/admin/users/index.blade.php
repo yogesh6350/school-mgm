@@ -105,20 +105,26 @@
                             </div>
                         </div>
                     </td>
-                    <td class="py-3.5 px-4 text-stone-600 font-medium">{{$user->phone}}</td>
+                    <td class="py-3.5 px-4 text-stone-600 font-medium">{{$user->phone ? $user->phone : 'Not Available'}}</td>
                     <td class="py-3.5 px-4">
                         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">
                             {{$user->role}}
                         </span>
                     </td>
                     <td class="py-3.5 px-4">
+                        @if($user->status == 1)
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                            {{$user->status ? 'Active' : 'Inactive'}}
+                            Active
                         </span>
+                        @else
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
+                            Inactive
+                        </span>
+                        @endif
                     </td>
                     <td class="py-3.5 px-5">
                         <div class="flex items-center justify-end gap-2">
-                            <a href="users-edit.html" title="Edit" class="p-2 rounded-lg bg-campus-bg hover:bg-amber-100 text-stone-600 hover:text-amber-800 transition-colors">
+                            <a href="{{ route('users.edit', $user->id) }}" title="Edit" class="p-2 rounded-lg bg-campus-bg hover:bg-amber-100 text-stone-600 hover:text-amber-800 transition-colors">
                                 <i data-lucide="pencil" class="w-4 h-4"></i>
                             </a>
                         </div>
