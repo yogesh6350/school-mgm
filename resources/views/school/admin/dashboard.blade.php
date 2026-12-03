@@ -27,10 +27,10 @@
                 <i data-lucide="users" class="w-5 h-5"></i>
             </div>
         </div>
-        <p class="text-3xl font-extrabold text-forest-900 mt-3">2,418</p>
+        <p class="text-3xl font-extrabold text-forest-900 mt-3">{{ \App\Models\Student::count() }}</p>
         <div class="flex items-center gap-1.5 mt-2 text-xs font-semibold text-emerald-700">
             <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-            <span>+48 this month</span>
+            <span>+{{\App\Models\Student::where('created_at', '>=', now()->subDays(30))->latest()->count()}} this month</span>
         </div>
     </div>
 
@@ -42,9 +42,9 @@
                 <i data-lucide="user-check" class="w-5 h-5"></i>
             </div>
         </div>
-        <p class="text-3xl font-extrabold text-forest-900 mt-3">124</p>
+        <p class="text-3xl font-extrabold text-forest-900 mt-3">{{ \App\Models\Teacher::count() }}</p>
         <div class="flex items-center gap-1.5 mt-2 text-xs font-semibold text-stone-500">
-            <span>118 Present • 6 On Leave</span>
+            <span>{{\App\Models\Teacher::where('status', 1)->count()}} Present • {{\App\Models\Teacher::where('status', 2)->count()}} On Leave</span>
         </div>
     </div>
 
@@ -90,7 +90,7 @@
                     <h2 class="text-lg font-extrabold text-forest-900">Recent Admission Enquiries</h2>
                     <p class="text-xs text-stone-500 mt-0.5">Latest applications submitted from the public website</p>
                 </div>
-                <a href="students.html" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
+                <a href="{{ route('students.index') }}" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
                     View All →
                 </a>
             </div>
@@ -226,30 +226,46 @@
         <!-- Quick Actions -->
         <div class="bg-white rounded-2xl p-6 border border-campus-border shadow-sm">
             <h2 class="text-lg font-extrabold text-forest-900 mb-4">Quick Actions</h2>
-            <div class="grid grid-cols-2 gap-3">
-                <a href="students.html" class="p-3.5 rounded-xl bg-campus-bg/70 hover:bg-emerald-50 border border-campus-border hover:border-emerald-200 transition-colors flex flex-col items-center text-center gap-2">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                        <i data-lucide="user-plus" class="w-4 h-4"></i>
-                    </div>
-                    <span class="text-xs font-bold text-forest-900">Add Student</span>
+
+            <div class="space-y-3">
+                <!-- Manage Students -->
+                <a href="{{ route('students.index') }}"
+                    class="group flex items-center justify-between p-3.5 rounded-xl bg-campus-bg border border-campus-border text-forest-900 font-bold text-sm hover:bg-emerald-700 hover:border-emerald-700 hover:text-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ease-in-out">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-700 group-hover:text-white transition-colors duration-300"></i>
+                        Manage Students
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-white group-hover:translate-x-1 transition-all duration-300"></i>
                 </a>
-                <a href="teachers.html" class="p-3.5 rounded-xl bg-campus-bg/70 hover:bg-emerald-50 border border-campus-border hover:border-emerald-200 transition-colors flex flex-col items-center text-center gap-2">
-                    <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center">
-                        <i data-lucide="user-check" class="w-4 h-4"></i>
-                    </div>
-                    <span class="text-xs font-bold text-forest-900">Add Teacher</span>
+
+                <!-- Manage Teachers -->
+                <a href="{{ route('teachers.index') }}"
+                    class="group flex items-center justify-between p-3.5 rounded-xl bg-campus-bg border border-campus-border text-forest-900 font-bold text-sm hover:bg-emerald-700 hover:border-emerald-700 hover:text-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ease-in-out">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="users" class="w-4 h-4 text-emerald-700 group-hover:text-white transition-colors duration-300"></i>
+                        Manage Teachers
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-white group-hover:translate-x-1 transition-all duration-300"></i>
                 </a>
-                <a href="pages.html" class="p-3.5 rounded-xl bg-campus-bg/70 hover:bg-emerald-50 border border-campus-border hover:border-emerald-200 transition-colors flex flex-col items-center text-center gap-2">
-                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                        <i data-lucide="file-text" class="w-4 h-4"></i>
-                    </div>
-                    <span class="text-xs font-bold text-forest-900">Manage Pages</span>
+
+                <!-- Manage Pages -->
+                <a href="{{ route('pages.index') }}"
+                    class="group flex items-center justify-between p-3.5 rounded-xl bg-campus-bg border border-campus-border text-forest-900 font-bold text-sm hover:bg-emerald-700 hover:border-emerald-700 hover:text-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ease-in-out">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="file-text" class="w-4 h-4 text-emerald-700 group-hover:text-white transition-colors duration-300"></i>
+                        Manage Pages
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-white group-hover:translate-x-1 transition-all duration-300"></i>
                 </a>
-                <a href="sliders.html" class="p-3.5 rounded-xl bg-campus-bg/70 hover:bg-emerald-50 border border-campus-border hover:border-emerald-200 transition-colors flex flex-col items-center text-center gap-2">
-                    <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
-                        <i data-lucide="images" class="w-4 h-4"></i>
-                    </div>
-                    <span class="text-xs font-bold text-forest-900">Update Slider</span>
+
+                <!-- Manage Sliders -->
+                <a href="{{ route('sliders.index') }}"
+                    class="group flex items-center justify-between p-3.5 rounded-xl bg-campus-bg border border-campus-border text-forest-900 font-bold text-sm hover:bg-emerald-700 hover:border-emerald-700 hover:text-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ease-in-out">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="gallery-horizontal-end" class="w-4 h-4 text-emerald-700 group-hover:text-white transition-colors duration-300"></i>
+                        Manage Sliders
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-white group-hover:translate-x-1 transition-all duration-300"></i>
                 </a>
             </div>
         </div>

@@ -174,13 +174,13 @@
                     <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-emerald-300/60 mb-2">System</p>
                     <ul class="space-y-1">
                         <li>
-                            <a href="settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
+                            <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
                                 <i data-lucide="settings" class="w-4 h-4"></i>
                                 Settings
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
+                            <a href="{{ route('school') }}" target="_blank" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
                                 <i data-lucide="globe" class="w-4 h-4"></i>
                                 View Public Site
                             </a>
@@ -229,7 +229,7 @@
 
                 <!-- Right Actions -->
                 <div class="flex items-center gap-3">
-                    <a href="students.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors shadow-sm">
+                    <a href="{{ route('students.index') }}" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors shadow-sm">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         New Admission
                     </a>

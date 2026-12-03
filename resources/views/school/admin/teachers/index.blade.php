@@ -101,7 +101,7 @@
                     <td class="py-3.5 px-5">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center shrink-0">
-                                SK
+                                {{strtoupper(substr($teacher->name, 0, 1))}}
                             </div>
                             <div>
                                 <p class="font-bold text-forest-900">{{$teacher->name}}</p>
