@@ -78,7 +78,7 @@
         <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 h-screen bg-forest-900 text-emerald-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
             <!-- Brand Header -->
             <div class="h-20 px-6 flex items-center justify-between border-b border-forest-800 shrink-0">
-                <a href="dashboard.html" class="flex items-center gap-3">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-emerald-700/80 border border-emerald-400/30 flex items-center justify-center">
                         <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-200"></i>
                     </div>
@@ -99,7 +99,7 @@
                     <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-emerald-300/60 mb-2">Overview</p>
                     <ul class="space-y-1">
                         <li>
-                            <a href="{{ url('school/admin') }}"
+                            <a href="{{ route('dashboard') }}"
                                 class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-colors {{ request()->routeIs('dashboard') ? 'bg-emerald-700/90 text-white font-semibold shadow-sm' : 'text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium' }}">
                                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                                 Dashboard
@@ -180,7 +180,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
+                            <a href="{{ route('') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
                                 <i data-lucide="globe" class="w-4 h-4"></i>
                                 View Public Site
                             </a>
@@ -201,7 +201,8 @@
                             <p class="text-[11px] text-emerald-300/80 truncate">Principal Desk</p>
                         </div>
                     </div>
-                    <a href="{{ url('school/login') }}" onclick="return confirm('Are You Sure?')" title="Logout" class="p-2 rounded-lg text-emerald-200 hover:bg-rose-500/20 hover:text-rose-300 transition-colors">
+                    
+                    <a href="{{ route('admin.logout') }}" onclick="return confirm('Are You Sure?')" title="Logout" class="p-2 rounded-lg text-emerald-200 hover:bg-rose-500/20 hover:text-rose-300 transition-colors">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </a>
                 </div>

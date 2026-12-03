@@ -59,6 +59,10 @@
             transform: translateY(3px);
             box-shadow: 0 2px 0 #0D261D, 0 4px 10px -2px rgba(20, 56, 43, 0.3);
         }
+        span.error{
+            color: red;
+            font-size: 10px;
+        }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4 sm:p-6 antialiased selection:bg-emerald-200 selection:text-forest-950">
@@ -128,7 +132,7 @@
                     </p>
                 </div>
 
-                <form method="GET" action="{{ url('school/admin') }}"  class="space-y-5">
+                <form method="POST" action="{{ route('admin.login') }}"  class="space-y-5" novalidate>
                     @csrf
                     <!-- Email Field -->
                     <div>
@@ -140,9 +144,12 @@
                                 <i data-lucide="mail" class="w-4 h-4"></i>
                             </span>
                             <input id="email" type="email" name="email" required autofocus
-                                placeholder="admin@brightfuturejaipur.edu.in"
+                               value="{{ old('email') }}" placeholder="admin@brightfuturejaipur.edu.in"
                                 class="w-full pl-10 pr-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         </div>
+                        @error('email')
+                            <span class="error">{{$message}}</span>
+                        @enderror
                     </div>
 
                     <!-- Password Field -->
@@ -160,12 +167,15 @@
                                 <i data-lucide="key-round" class="w-4 h-4"></i>
                             </span>
                             <input id="password" type="password" name="password" required
-                                placeholder="••••••••"
+                               value="{{ old('password') }}" placeholder="••••••••"
                                 class="w-full pl-10 pr-11 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                             <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-forest-900 transition-colors">
                                 <i data-lucide="eye" class="w-4 h-4" id="eyeIcon"></i>
                             </button>
                         </div>
+                        @error('password')
+                            <span class="error">{{$message}}</span>
+                        @enderror
                     </div>
 
                     <!-- Remember Me -->

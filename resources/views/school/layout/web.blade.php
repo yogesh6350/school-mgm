@@ -137,7 +137,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-3 group">
+                <a href="/" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 rounded-xl bg-forest-900 text-white flex items-center justify-center shadow-[0_4px_0_#0D261D] group-hover:-translate-y-0.5 transition-transform">
                         <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-300"></i>
                     </div>
@@ -162,7 +162,7 @@
 
                 <!-- Action Buttons -->
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="/school/login" class="px-4 py-2.5 rounded-xl bg-white border border-campus-border text-sm font-bold text-forest-900 hover:bg-stone-50 transition-colors flex items-center gap-2">
+                    <a href="{{ route('login') }}" class="px-4 py-2.5 rounded-xl bg-white border border-campus-border text-sm font-bold text-forest-900 hover:bg-stone-50 transition-colors flex items-center gap-2">
                         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
                         Admin Panel
                     </a>
