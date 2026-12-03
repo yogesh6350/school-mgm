@@ -165,7 +165,7 @@
                         Users
                     </span>
                     <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-forest-800 text-emerald-300">
-                        8
+                        {{ \App\Models\User::count() }}
                     </span>
                 </a>
 

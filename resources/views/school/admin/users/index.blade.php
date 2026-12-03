@@ -127,6 +127,13 @@
                             <a href="{{ route('users.edit', $user->id) }}" title="Edit" class="p-2 rounded-lg bg-campus-bg hover:bg-amber-100 text-stone-600 hover:text-amber-800 transition-colors">
                                 <i data-lucide="pencil" class="w-4 h-4"></i>
                             </a>
+                            <form action="{{ route('users.destroy', $user->id) }}" method="post">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" title="Delete" class="p-2 rounded-lg bg-campus-bg hover:bg-rose-100 text-stone-600 hover:text-rose-700 transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </form>
                         </div>
                     </td>
                 </tr>
