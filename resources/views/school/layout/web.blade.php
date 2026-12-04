@@ -162,10 +162,6 @@
 
                 <!-- Action Buttons -->
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="{{ route('login') }}" class="px-4 py-2.5 rounded-xl bg-white border border-campus-border text-sm font-bold text-forest-900 hover:bg-stone-50 transition-colors flex items-center gap-2">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
-                        Admin Panel
-                    </a>
                     <a href="#admissions" class="btn-3d px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
                         Apply Now
                     </a>

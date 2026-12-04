@@ -63,7 +63,7 @@
                     <label for="description" class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">
                         Short Description <span class="text-stone-400 font-normal normal-case">(Optional)</span>
                     </label>
-                    <textarea id="description" name="description" rows="4" placeholder="Write a concise 1–2 line description shown over the banner..."
+                    <textarea id="editor" name="description" rows="4" placeholder="Write a concise 1–2 line description shown over the banner..."
                         class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition leading-relaxed">{{ old('description') }}</textarea>
                     @error('description')
                     <span class="error">{{ $message }}</span>

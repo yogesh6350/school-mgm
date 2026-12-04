@@ -83,7 +83,7 @@
                     <label for="content" class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">
                         Block Content
                     </label>
-                    <textarea id="content" name="content" rows="8" placeholder="Write the block content here..."
+                    <textarea id="editor" name="content" rows="8" placeholder="Write the block content here..."
                         class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition leading-relaxed">{{ old('content', $block->content) }}</textarea>
                     @error('content')
                     <span class="error">{{ $message }}</span>

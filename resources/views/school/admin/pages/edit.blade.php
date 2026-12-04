@@ -74,7 +74,7 @@
                     <label for="content" class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">
                         Page Content <span class="text-rose-500">*</span>
                     </label>
-                    <textarea id="content" name="content" rows="10" required placeholder="Write the full page content here..."
+                    <textarea id="editor" name="content" rows="10" required placeholder="Write the full page content here..."
                         class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition leading-relaxed">{{old('content', $page->content)}}</textarea>
                     @error('content')
                     <span class="error">{{$message}}</span>
@@ -113,7 +113,7 @@
                     <label for="meta_description" class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">
                         Meta Description
                     </label>
-                    <textarea id="meta_description" name="meta_description" rows="3" placeholder="Short summary for Google search results (150–160 characters)..."
+                    <textarea id="editor" name="meta_description" rows="3" placeholder="Short summary for Google search results (150–160 characters)..."
                         class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">{{old('meta_description', $page->meta_description)}}</textarea>
                     @error('meta_description')
                     <span class="error">{{$message}}</span>

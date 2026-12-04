@@ -174,7 +174,7 @@
                     <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-emerald-300/60 mb-2">System</p>
                     <ul class="space-y-1">
                         <li>
-                            <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
+                            <a href="{{ route('admin.settings') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100/80 hover:bg-forest-800 hover:text-white font-medium text-sm transition-colors">
                                 <i data-lucide="settings" class="w-4 h-4"></i>
                                 Settings
                             </a>
@@ -201,7 +201,7 @@
                             <p class="text-[11px] text-emerald-300/80 truncate">Principal Desk</p>
                         </div>
                     </div>
-                    
+
                     <a href="{{ route('admin.logout') }}" onclick="return confirm('Are You Sure?')" title="Logout" class="p-2 rounded-lg text-emerald-200 hover:bg-rose-500/20 hover:text-rose-300 transition-colors">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </a>
@@ -302,6 +302,61 @@
     </script>
     @endif
 
+    <!-- CKEditor 5 Classic CDN -->
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+
+    <style>
+        /* Editor ki height aur Fresh Campus theme look */
+        .ck-editor__editable_inline {
+            min-height: 250px;
+            border-bottom-left-radius: 0.75rem !important;
+            border-bottom-right-radius: 0.75rem !important;
+        }
+
+        .ck-toolbar {
+            border-top-left-radius: 0.75rem !important;
+            border-top-right-radius: 0.75rem !important;
+            background-color: #f8faf9 !important;
+        }
+
+        /* Tailwind CSS reset fix (taaki bullets, numbers aur headings sahi dikhein) */
+        .ck-content ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+
+        .ck-content ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+        }
+
+        .ck-content h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0.75rem 0;
+        }
+
+        .ck-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+    </style>
+
+    <script>
+        document.querySelectorAll('#editor').forEach((el) => {
+            ClassicEditor
+                .create(el, {
+                    toolbar: [
+                        'heading', '|',
+                        'bold', 'italic', 'link', '|',
+                        'bulletedList', 'numberedList', 'blockQuote', '|',
+                        'undo', 'redo'
+                    ]
+                })
+                .catch(error => console.error(error));
+        });
+    </script>
 </body>
 
 </html>

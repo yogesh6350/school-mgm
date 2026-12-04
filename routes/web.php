@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\BlockController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SchoolController;
 use App\Http\Controllers\SliderController;
@@ -17,18 +18,20 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SchoolController::class, 'school'])->name('school');
 
-Route::get('/login', [SchoolController::class, 'login'])->name('login');
+Route::get('/login', [AuthenticationController::class, 'login'])->name('login');
 Route::post('loginPost', [AuthenticationController::class, 'loginPost'])->name('admin.login');
 
 Route::group(['middleware' => 'auth'], function () {
     
-    Route::get('/admin', [SchoolController::class, 'admin'])->name('dashboard');
+    Route::get('/admin', [DashboardController::class, 'admin'])->name('dashboard');
     Route::resource('admin/students', StudentController::class);
     Route::resource('admin/teachers', TeacherController::class);
     Route::resource('admin/pages', PageController::class);
     Route::resource('admin/blocks', BlockController::class);
     Route::resource('admin/sliders', SliderController::class);
     Route::resource('admin/users', UserController::class);
+
+    Route::get('admin/settings', [DashboardController::class, 'settings'])->name('admin.settings');
 
     // logout route
     Route::get('logout', [AuthenticationController::class, 'logout'])->name('admin.logout');
