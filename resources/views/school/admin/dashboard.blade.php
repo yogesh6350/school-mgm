@@ -107,6 +107,7 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-campus-border text-sm">
+                        
                         <tr class="hover:bg-campus-bg/40 transition-colors">
                             <td class="py-3.5 px-5">
                                 <p class="font-bold text-forest-900">Aarav Sharma</p>
@@ -121,48 +122,7 @@
                                 </span>
                             </td>
                         </tr>
-                        <tr class="hover:bg-campus-bg/40 transition-colors">
-                            <td class="py-3.5 px-5">
-                                <p class="font-bold text-forest-900">Ananya Rathore</p>
-                                <p class="text-xs text-stone-500">Father: Vikram Rathore</p>
-                            </td>
-                            <td class="py-3.5 px-4 font-semibold text-stone-700">Class XI (Sci)</td>
-                            <td class="py-3.5 px-4 text-stone-600">+91 94140 88219</td>
-                            <td class="py-3.5 px-4 text-xs text-stone-500">28 Nov 2026</td>
-                            <td class="py-3.5 px-5 text-right">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-                                    Pending
-                                </span>
-                            </td>
-                        </tr>
-                        <tr class="hover:bg-campus-bg/40 transition-colors">
-                            <td class="py-3.5 px-5">
-                                <p class="font-bold text-forest-900">Kabir Choudhary</p>
-                                <p class="text-xs text-stone-500">Father: Mahendra Choudhary</p>
-                            </td>
-                            <td class="py-3.5 px-4 font-semibold text-stone-700">Nursery</td>
-                            <td class="py-3.5 px-4 text-stone-600">+91 97821 33490</td>
-                            <td class="py-3.5 px-4 text-xs text-stone-500">27 Nov 2026</td>
-                            <td class="py-3.5 px-5 text-right">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                                    Approved
-                                </span>
-                            </td>
-                        </tr>
-                        <tr class="hover:bg-campus-bg/40 transition-colors">
-                            <td class="py-3.5 px-5">
-                                <p class="font-bold text-forest-900">Diya Agarwal</p>
-                                <p class="text-xs text-stone-500">Father: Sanjay Agarwal</p>
-                            </td>
-                            <td class="py-3.5 px-4 font-semibold text-stone-700">Class IX</td>
-                            <td class="py-3.5 px-4 text-stone-600">+91 99280 71204</td>
-                            <td class="py-3.5 px-4 text-xs text-stone-500">26 Nov 2026</td>
-                            <td class="py-3.5 px-5 text-right">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
-                                    Docs Due
-                                </span>
-                            </td>
-                        </tr>
+                        
                     </tbody>
                 </table>
             </div>
