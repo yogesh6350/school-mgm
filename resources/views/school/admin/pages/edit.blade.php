@@ -22,6 +22,8 @@
 
     @csrf
     @method('PUT')
+
+    
     <!-- ==================== LEFT COLUMN (8 COLS): CONTENT & SEO ==================== -->
     <div class="lg:col-span-8 space-y-6">
 
@@ -41,7 +43,7 @@
                         Page Title <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" id="title" name="title" required placeholder="e.g. About Bright Future Public School"
-                       value="{{ old('title', $page->title) }}" class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
+                        value="{{ old('title', $page->title) }}" class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
 
                     @error('title')
                     <span class="error">{{$message}}</span>
@@ -60,7 +62,7 @@
                             /
                         </span>
                         <input type="text" id="slug" name="slug" required placeholder="about-bright-future"
-                          value="{{ old('slug', $page->slug) }}"  class="w-full px-3.5 py-2.5 bg-transparent text-sm font-mono font-medium text-stone-800 placeholder:text-stone-400 focus:outline-none">
+                            value="{{ old('slug', $page->slug) }}" class="w-full px-3.5 py-2.5 bg-transparent text-sm font-mono font-medium text-stone-800 placeholder:text-stone-400 focus:outline-none">
 
                     </div>
                     @error('slug')
@@ -102,7 +104,7 @@
                         Meta Title
                     </label>
                     <input type="text" id="meta_title" name="meta_title" placeholder="e.g. About Us | Bright Future Public School, Jaipur"
-                       value="{{ old('meta_title', $page->meta_title) }}" class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
+                        value="{{ old('meta_title', $page->meta_title) }}" class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                     @error('meta_title')
                     <span class="error">{{$message}}</span>
                     @enderror
@@ -162,7 +164,7 @@
                         class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         <option value="standalone" {{(old('placement', $page->placement) == 'standalone') ? 'selected' : ''}}>Standalone Page</option>
                         <option value="header" {{(old('placement', $page->placement) == 'header') ? 'selected' : ''}}>Header Navigation</option>
-                        <option value="footer"{{(old('placement', $page->placement) == 'footer') ? 'selected' : ''}}>Footer Links</option>
+                        <option value="footer" {{(old('placement', $page->placement) == 'footer') ? 'selected' : ''}}>Footer Links</option>
                         <option value="both" {{(old('placement', $page->placement) == 'both') ? 'selected' : ''}}>Header &amp; Footer</option>
                     </select>
                     @error('placement')
@@ -176,7 +178,7 @@
                         Sort Order
                     </label>
                     <input type="number" id="sort_order" name="sort_order" min="0"
-                      value="{{ old('sort_order', $page->sort_order) }}"  class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
+                        value="{{ old('sort_order', $page->sort_order) }}" class="w-full px-4 py-2.5 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                     @error('sort_order')
                     <span class="error">{{$message}}</span>
                     @enderror

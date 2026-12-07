@@ -64,6 +64,10 @@
             color: red;
             font-size: 10px;
         }
+        img.pages-image {
+            height: 40px;
+            width: 43px;
+        }
     </style>
 </head>
 

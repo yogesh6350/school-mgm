@@ -1,4 +1,3 @@
-
 @extends('school.layout.web')
 
 @section('content')
@@ -524,3 +523,4 @@
     </div>
 </section>
 @endsection
+

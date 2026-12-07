@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bright Future Public School | Jaipur, Rajasthan</title>
+    <title>@yield('title', 'Bright Future Public School | Jaipur, Rajasthan')</title>
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,16 +44,21 @@
     </script>
 
     <style>
+        html {
+            scroll-padding-top: 90px;
+        }
+
         body {
             background-color: #F4F1EA;
             color: #1C1917;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* 3D Perspective Containers */
         .perspective-1000 {
             perspective: 1000px;
         }
+
         .preserve-3d {
             transform-style: preserve-3d;
         }
@@ -62,10 +68,12 @@
             transition: transform 0.15s ease, box-shadow 0.15s ease;
             box-shadow: 0 5px 0 #0D261D, 0 10px 20px -5px rgba(20, 56, 43, 0.35);
         }
+
         .btn-3d:hover {
             transform: translateY(-2px);
             box-shadow: 0 7px 0 #0D261D, 0 14px 24px -5px rgba(20, 56, 43, 0.4);
         }
+
         .btn-3d:active {
             transform: translateY(3px);
             box-shadow: 0 2px 0 #0D261D, 0 4px 10px -2px rgba(20, 56, 43, 0.3);
@@ -75,10 +83,12 @@
             transition: transform 0.15s ease, box-shadow 0.15s ease;
             box-shadow: 0 5px 0 #D6D0C4, 0 8px 16px -4px rgba(28, 25, 23, 0.1);
         }
+
         .btn-3d-light:hover {
             transform: translateY(-2px);
             box-shadow: 0 7px 0 #D6D0C4, 0 12px 20px -4px rgba(28, 25, 23, 0.15);
         }
+
         .btn-3d-light:active {
             transform: translateY(3px);
             box-shadow: 0 2px 0 #D6D0C4, 0 3px 8px -2px rgba(28, 25, 23, 0.1);
@@ -90,9 +100,11 @@
             transform-style: preserve-3d;
             box-shadow: 0 10px 30px -10px rgba(20, 56, 43, 0.08), 0 4px 0 #E7E2D8;
         }
+
         .tilt-card:hover {
             box-shadow: 0 25px 45px -15px rgba(20, 56, 43, 0.18), 0 6px 0 #D6D0C4;
         }
+
         .tilt-inner {
             transform: translateZ(30px);
         }
@@ -102,42 +114,64 @@
             transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
             transform-style: preserve-3d;
         }
+
         .flip-card:hover .flip-card-inner {
             transform: rotateY(180deg);
         }
-        .flip-front, .flip-back {
+
+        .flip-front,
+        .flip-back {
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
         }
+
         .flip-back {
             transform: rotateY(180deg);
         }
 
         /* Floating 3D Animations */
         @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) translateZ(40px); }
-            50% { transform: translateY(-12px) translateZ(40px); }
+
+            0%,
+            100% {
+                transform: translateY(0px) translateZ(40px);
+            }
+
+            50% {
+                transform: translateY(-12px) translateZ(40px);
+            }
         }
+
         @keyframes floatDelayed {
-            0%, 100% { transform: translateY(0px) translateZ(60px); }
-            50% { transform: translateY(-15px) translateZ(60px); }
+
+            0%,
+            100% {
+                transform: translateY(0px) translateZ(60px);
+            }
+
+            50% {
+                transform: translateY(-15px) translateZ(60px);
+            }
         }
+
         .animate-float-slow {
             animation: floatSlow 5s ease-in-out infinite;
         }
+
         .animate-float-delayed {
             animation: floatDelayed 6s ease-in-out 1.2s infinite;
         }
     </style>
 </head>
+
 <body class="antialiased selection:bg-emerald-200 selection:text-forest-950">
 
-    <!-- ==================== NAVBAR ==================== -->
+    <!-- ==================== MAIN NAVBAR (STICKY) ==================== -->
     <header class="sticky top-0 z-50 bg-campus-bg/85 backdrop-blur-md border-b border-campus-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
-                <a href="/" class="flex items-center gap-3 group">
+                <a href="/" class="flex items-center gap-3 group shrink-0">
                     <div class="w-11 h-11 rounded-xl bg-forest-900 text-white flex items-center justify-center shadow-[0_4px_0_#0D261D] group-hover:-translate-y-0.5 transition-transform">
                         <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-300"></i>
                     </div>
@@ -151,47 +185,53 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-700">
-                    <a href="#home" class="hover:text-emerald-700 transition-colors">Home</a>
-                    <a href="#facilities" class="hover:text-emerald-700 transition-colors">Facilities</a>
-                    <a href="#academics" class="hover:text-emerald-700 transition-colors">Academics</a>
-                    <a href="#campus" class="hover:text-emerald-700 transition-colors">Campus Life</a>
-                    <a href="#admissions" class="hover:text-emerald-700 transition-colors">Admissions</a>
+                <!-- Desktop Main Menu -->
+                <nav class="hidden lg:flex items-center gap-2.5 text-sm font-semibold" aria-label="Main Menu">
+                    <a href="/"
+                        class="px-4 py-2 rounded-xl border transition-all {{ request()->is('/') ? 'bg-white text-emerald-800 shadow-sm border-campus-border/80' : 'bg-white/55 text-stone-700 border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm' }}">
+                        Home
+                    </a>
+
+                    <a href="{{ route('contact') }}"
+                        class="px-4 py-2 rounded-xl border transition-all {{ request()->is('contact') ? 'bg-white text-emerald-800 shadow-sm border-campus-border/80' : 'bg-white/55 text-stone-700 border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm' }}">
+                        Contact Us
+                    </a>
                 </nav>
 
-                <!-- Action Buttons -->
-                <div class="hidden md:flex items-center gap-3">
-                    <a href="#admissions" class="btn-3d px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
+                <!-- Desktop Action Button -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="/#admissions" class="btn-3d px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
                         Apply Now
                     </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-white border border-campus-border text-forest-900">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
+                <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu"
+                    class="lg:hidden p-2.5 rounded-xl bg-white border border-campus-border text-forest-900 cursor-pointer">
+                    <i id="menuOpenIcon" data-lucide="menu" class="w-6 h-6"></i>
+                    <i id="menuCloseIcon" data-lucide="x" class="w-6 h-6 hidden"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-campus-border px-4 pt-2 pb-6 space-y-3 shadow-lg">
-            <a href="#home" class="block py-2 text-sm font-semibold text-stone-700 hover:text-emerald-700">Home</a>
-            <a href="#facilities" class="block py-2 text-sm font-semibold text-stone-700 hover:text-emerald-700">Facilities</a>
-            <a href="#academics" class="block py-2 text-sm font-semibold text-stone-700 hover:text-emerald-700">Academics</a>
-            <a href="#campus" class="block py-2 text-sm font-semibold text-stone-700 hover:text-emerald-700">Campus Life</a>
-            <a href="#admissions" class="block py-2 text-sm font-semibold text-stone-700 hover:text-emerald-700">Admissions</a>
-            <div class="pt-3 flex flex-col gap-3 border-t border-campus-border">
-                <a href="/school/login" class="w-full text-center py-2.5 rounded-xl bg-campus-bg border border-campus-border text-sm font-bold text-forest-900">
-                    Admin Panel Login
-                </a>
-                <a href="#admissions" class="btn-3d w-full text-center py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold">
+        <!-- ==================== MOBILE MENU ==================== -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-campus-border px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="/" class="mobile-nav-item block px-4 py-3 rounded-xl border border-campus-border bg-campus-bg/50 text-sm font-bold text-forest-900 hover:text-emerald-800 transition">
+                Home
+            </a>
+            <a href="{{ route('contact') }}" class="mobile-nav-item block px-4 py-3 rounded-xl border border-campus-border bg-campus-bg/50 text-sm font-bold text-forest-900 hover:text-emerald-800 transition">
+                Contact Us
+            </a>
+
+            <div class="pt-3 mt-1 flex flex-col gap-3 border-t border-campus-border">
+                <a href="/#admissions" class="mobile-nav-item btn-3d w-full text-center py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold">
                     Apply for Admission
                 </a>
             </div>
         </div>
     </header>
 
+    <!-- ==================== PAGE CONTENT ==================== -->
     @yield('content')
 
     <!-- ==================== FOOTER ==================== -->
@@ -216,19 +256,16 @@
                 <div>
                     <h4 class="text-sm font-bold text-white mb-4">Quick Links</h4>
                     <ul class="space-y-2.5 text-xs font-medium">
-                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
-                        <li><a href="#facilities" class="hover:text-white transition">Campus Facilities</a></li>
-                        <li><a href="#academics" class="hover:text-white transition">CBSE Academics</a></li>
-                        <li><a href="#admissions" class="hover:text-white transition">Admissions 2026–27</a></li>
+                        <li><a href="/" class="hover:text-white transition">Home</a></li>
+                        <li><a href="/contact" class="hover:text-white transition">Contact Us</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h4 class="text-sm font-bold text-white mb-4">Portals</h4>
                     <ul class="space-y-2.5 text-xs font-medium">
-                        <li><a href="/login" class="hover:text-white transition">Admin Panel Login</a></li>
-                        <li><a href="#campus" class="hover:text-white transition">Notice Board</a></li>
-                        <li><a href="#admissions" class="hover:text-white transition">Book Campus Visit</a></li>
+                        <li><a href="/#campus" class="hover:text-white transition">Notice Board</a></li>
+                        <li><a href="/#admissions" class="hover:text-white transition">Book Campus Visit</a></li>
                     </ul>
                 </div>
 
@@ -251,17 +288,42 @@
 
     <!-- ==================== INTERACTIVE 3D & UI SCRIPTS ==================== -->
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Mobile Menu Toggle
-        const mobileBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        // 1. Active Desktop Nav Button Highlight (URL-based)
+        const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+        document.querySelectorAll('.main-nav-link').forEach((link) => {
+            const linkPath = (link.getAttribute('href') || '').replace(/\/$/, '') || '/';
+            if (linkPath === currentPath) {
+                link.className = 'main-nav-link px-4 py-2 rounded-xl bg-white text-emerald-800 shadow-sm border border-campus-border/80 transition-all';
+            } else {
+                link.className = 'main-nav-link px-4 py-2 rounded-xl bg-white/55 text-stone-700 border border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm transition-all';
+            }
         });
 
-        // Subtle 3D Mouse Tilt for Hero Stage
+        // 2. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOpenIcon = document.getElementById('menuOpenIcon');
+        const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            menuOpenIcon.classList.remove('hidden');
+            menuCloseIcon.classList.add('hidden');
+        }
+
+        mobileBtn?.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuOpenIcon.classList.toggle('hidden', !isHidden);
+            menuCloseIcon.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach((item) => {
+            item.addEventListener('click', closeMobileMenu);
+        });
+
+        // 3. Subtle 3D Mouse Tilt for Hero Stage
         const heroStage = document.getElementById('hero3dStage');
         if (heroStage && window.innerWidth >= 1024) {
             heroStage.addEventListener('mousemove', (e) => {
@@ -275,7 +337,7 @@
             });
         }
 
-        // Interactive 3D Hover Tilt for Facility Cards
+        // 4. Interactive 3D Hover Tilt for Facility Cards
         document.querySelectorAll('.js-tilt').forEach((card) => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
@@ -288,14 +350,17 @@
             });
         });
 
-        // Admission Form Demo Submit Handler
+        // 5. Admission Form Demo Submit Handler
         const form = document.getElementById('admissionForm');
         const successMsg = document.getElementById('formSuccess');
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            successMsg.classList.remove('hidden');
-            form.reset();
-        });
+        if (form && successMsg) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                successMsg.classList.remove('hidden');
+                form.reset();
+            });
+        }
     </script>
 </body>
+
 </html>

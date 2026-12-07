@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Page;
 use Illuminate\Http\Request;
 use Illuminate\Support\ViewErrorBag;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class PageController extends Controller
 {
@@ -36,7 +38,7 @@ class PageController extends Controller
             'content'          => 'required',
             'placement'        => 'required|in:header,footer,both,standalone',
             'sort_order'       => 'nullable|integer|min:0',
-            'image'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image'            => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'meta_title'       => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
             'status'           => 'required|in:0,1,2',
@@ -87,22 +89,22 @@ class PageController extends Controller
     {
         $request->validate([
             'title'            => 'required|string|max:255',
-            'slug'             => 'required|string|max:255|unique:pages,slug',
+            'slug'             => 'required|string|max:255|unique:pages,slug,' . $page->id,
             'content'          => 'required',
             'placement'        => 'required|in:header,footer,both,standalone',
             'sort_order'       => 'nullable|integer|min:0',
-            'image'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image'            => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'meta_title'       => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
             'status'           => 'required|in:0,1,2',
         ]);
 
-        $imagePath = null;
+        $imagePath = $page->image;
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('pages', 'public');
         }
 
-        $data = [
+        $page->update([
             'title'            => $request->title,
             'slug'             => $request->slug,
             'content'          => $request->content,
@@ -112,19 +114,16 @@ class PageController extends Controller
             'meta_title'       => $request->meta_title,
             'meta_description' => $request->meta_description,
             'status'           => $request->status,
-        ];
-
-        $page->update($data);
+        ]);
 
         return redirect()->route('pages.index')->with('success', 'Record updated successfully.');
     }
-
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Page $page)
     {
-         $page->delete();
+        $page->delete();
 
         return redirect()->route('pages.index')->with('success', 'Record deleted successfully.');
     }

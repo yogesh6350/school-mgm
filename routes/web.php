@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 // });
 
 Route::get('/', [SchoolController::class, 'school'])->name('school');
+Route::get('/contact', [SchoolController::class, 'contact'])->name('contact');
+
 
 Route::get('/login', [AuthenticationController::class, 'login'])->name('login');
 Route::post('loginPost', [AuthenticationController::class, 'loginPost'])->name('admin.login');

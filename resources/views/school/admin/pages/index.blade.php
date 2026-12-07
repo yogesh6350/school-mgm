@@ -109,7 +109,7 @@
                         <span class="font-semibold text-stone-800">{{$page->placement}}</span>
                     </td>
                     <td class="py-3.5 px-4 font-bold text-stone-700">{{$page->sort_order}}</td>
-                    <td class="py-3.5 px-4 font-bold text-stone-700"><img src="{{asset('storage/' . $page->image)}}" alt="Not available"></td>
+                    <td class="py-3.5 px-4 font-bold text-stone-700"><img src="{{asset('storage/' . $page->image)}}" alt="Not available" class="pages-image"></td>
                     <td class="py-3.5 px-4">
                         @if($page->status == 1)
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
