@@ -448,7 +448,7 @@
                         </div>
                         <div>
                             <p class="text-sm font-extrabold text-forest-900">Admission Helpline</p>
-                            <p class="text-xs text-stone-600 mt-0.5">+91 141-278-4500 • Mon–Sat (8:00 AM – 3:00 PM)</p>
+                            <p class="text-xs text-stone-600 mt-0.5">+91 9795899299 • Mon–Sat (8:00 AM – 3:00 PM)</p>
                         </div>
                     </div>
 
@@ -472,7 +472,7 @@
                     <div class="grid sm:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Student Name</label>
-                            <input type="text" required placeholder="e.g. Aarav Sharma"
+                            <input type="text" name="name" placeholder="e.g. Aarav Sharma"
                                 class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         </div>
                         <div>
@@ -485,12 +485,12 @@
                     <div class="grid sm:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Phone Number</label>
-                            <input type="tel" required placeholder="+91 98XXX XXXXX"
+                            <input type="tel" name="phone" placeholder="+91 98XXX XXXXX"
                                 class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Applying For Class</label>
-                            <select required class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
+                            <select name="class" class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                                 <option value="">Select Class</option>
                                 <option>Nursery / KG</option>
                                 <option>Class I – V (Primary)</option>
@@ -503,7 +503,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Message (Optional)</label>
-                        <textarea rows="3" placeholder="Any questions about transport, scholarship, or campus visit?"
+                        <textarea rows="3" name="message" placeholder="Any questions about transport, scholarship, or campus visit?"
                             class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition"></textarea>
                     </div>
 
