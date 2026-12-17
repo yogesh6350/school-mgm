@@ -13,6 +13,12 @@ class SchoolController extends Controller
         return view('school.school', compact('pages'));
     }
 
+    public function pageView($slug) {
+        $page = Page::where('slug', $slug)->first();
+        
+        return view('school.page-view', compact('page'));
+    }
+
     public function contact() {
         return view('school.contact');
     }

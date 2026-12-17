@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 // });
 
 Route::get('/', [SchoolController::class, 'school'])->name('school');
+Route::get('/page/{slug}', [SchoolController::class, 'pageView'])->name('page');
 Route::get('/contact', [SchoolController::class, 'contact'])->name('contact');
 
 

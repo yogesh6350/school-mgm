@@ -191,7 +191,12 @@
                         class="px-4 py-2 rounded-xl border transition-all {{ request()->is('/') ? 'bg-white text-emerald-800 shadow-sm border-campus-border/80' : 'bg-white/55 text-stone-700 border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm' }}">
                         Home
                     </a>
-
+                    @foreach(getPage() as $page)
+                        <a href="{{ route('page', $page->slug) }}"
+                            class="px-4 py-2 rounded-xl border transition-all {{ request()->is('contact') ? 'bg-white text-emerald-800 shadow-sm border-campus-border/80' : 'bg-white/55 text-stone-700 border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm' }}">
+                            {{$page->title}}
+                        </a>
+                    @endforeach
                     <a href="{{ route('contact') }}"
                         class="px-4 py-2 rounded-xl border transition-all {{ request()->is('contact') ? 'bg-white text-emerald-800 shadow-sm border-campus-border/80' : 'bg-white/55 text-stone-700 border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm' }}">
                         Contact Us
