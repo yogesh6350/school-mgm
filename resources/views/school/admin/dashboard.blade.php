@@ -234,7 +234,7 @@
         <div class="bg-white rounded-2xl p-6 border border-campus-border shadow-sm">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-extrabold text-forest-900">Upcoming Events</h2>
-                <a href="blocks.html" class="text-xs font-bold text-emerald-700 hover:underline">Manage</a>
+                <a href="{{route('admin.settings')}}" class="text-xs font-bold text-emerald-700 hover:underline">Manage</a>
             </div>
             <div class="space-y-4">
                 <div class="flex items-start gap-3.5">

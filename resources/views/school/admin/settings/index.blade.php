@@ -9,7 +9,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-extrabold text-forest-900">Settings</h1>
-            <p class="text-sm text-stone-500 mt-1">Manage core school details, contact info, and admission controls.</p>
+            <p class="text-sm text-stone-500 mt-1">Manage core school details, contact info, admission controls, and upcoming events.</p>
         </div>
         <button type="submit" form="settingsForm"
                 class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-sm transition cursor-pointer">
@@ -21,7 +21,7 @@
     <!-- Main Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- Left Tab Navigation (3 Essential Tabs) -->
+        <!-- Left Tab Navigation (4 Essential Tabs) -->
         <div class="lg:col-span-3 bg-white rounded-2xl p-3 border border-campus-border shadow-sm space-y-1.5">
             <button type="button" data-tab="identity"
                     class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-emerald-700 text-white shadow-sm cursor-pointer">
@@ -32,19 +32,26 @@
             <button type="button" data-tab="contact"
                     class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-forest-900 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer">
                 <i data-lucide="phone" class="w-4 h-4"></i>
-                <span>Contact & Social</span>
+                <span>Contact &amp; Social</span>
             </button>
 
             <button type="button" data-tab="admissions"
                     class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-forest-900 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer">
                 <i data-lucide="calendar-check" class="w-4 h-4"></i>
-                <span>Session & Notices</span>
+                <span>Session &amp; Notices</span>
+            </button>
+
+            <button type="button" data-tab="events"
+                    class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-forest-900 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer" id="upcoming_eve">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                <span>Upcoming Events</span>
             </button>
         </div>
 
         <!-- Right Form Card -->
         <form id="settingsForm" method="POST" enctype="multipart/form-data"
               class="lg:col-span-9 bg-white rounded-2xl border border-campus-border shadow-sm overflow-hidden">
+            @csrf
 
             <!-- 1. SCHOOL IDENTITY -->
             <div id="tab-identity" class="tab-panel p-6 space-y-5">
@@ -91,7 +98,7 @@
             <!-- 2. CONTACT & SOCIAL -->
             <div id="tab-contact" class="tab-panel hidden p-6 space-y-5">
                 <div class="border-b border-campus-border pb-4">
-                    <h2 class="text-lg font-extrabold text-forest-900">Contact & Social Links</h2>
+                    <h2 class="text-lg font-extrabold text-forest-900">Contact &amp; Social Links</h2>
                     <p class="text-xs text-stone-500 mt-0.5">Used in the header, footer, and contact section.</p>
                 </div>
 
@@ -157,7 +164,7 @@
             <!-- 3. SESSION & NOTICES -->
             <div id="tab-admissions" class="tab-panel hidden p-6 space-y-5">
                 <div class="border-b border-campus-border pb-4">
-                    <h2 class="text-lg font-extrabold text-forest-900">Academic Session & Notices</h2>
+                    <h2 class="text-lg font-extrabold text-forest-900">Academic Session &amp; Notices</h2>
                     <p class="text-xs text-stone-500 mt-0.5">Control current session, admissions status, and homepage notice bar.</p>
                 </div>
 
@@ -197,6 +204,107 @@
                 </div>
             </div>
 
+            <!-- 4. UPCOMING EVENTS -->
+            <div id="tab-events" class="tab-panel hidden p-6 space-y-5">
+                <div class="border-b border-campus-border pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-forest-900">Upcoming Events</h2>
+                        <p class="text-xs text-stone-500 mt-0.5">Manage upcoming school events, PTMs, sports days, and holidays shown on the website.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-campus-bg/60 border border-campus-border w-fit">
+                        <span class="text-xs font-bold text-forest-900">Show on Site</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="events_enabled" value="1" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-stone-300 rounded-full peer peer-checked:bg-emerald-700 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section Header Settings -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="events_heading" class="block text-sm font-bold text-forest-900 mb-2">Section Heading</label>
+                        <input type="text" id="events_heading" name="events_heading" value="Upcoming School Events"
+                               class="w-full rounded-xl bg-campus-bg/50 border border-campus-border px-4 py-2.5 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                    </div>
+
+                    <div>
+                        <label for="events_subtitle" class="block text-sm font-bold text-forest-900 mb-2">Short Subtitle</label>
+                        <input type="text" id="events_subtitle" name="events_subtitle" value="Mark your calendar for key academic, cultural &amp; sports dates."
+                               class="w-full rounded-xl bg-campus-bg/50 border border-campus-border px-4 py-2.5 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <!-- Event Items List Header -->
+                <div class="flex items-center justify-between pt-2 border-t border-campus-border">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-forest-900">Event List</h3>
+                        <p class="text-xs text-stone-500">Add, edit, or remove upcoming events displayed to parents and students.</p>
+                    </div>
+                    <button type="button" id="addEventBtn"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Add Event
+                    </button>
+                </div>
+
+                <!-- Dynamic Events Container -->
+                <div id="eventsList" class="space-y-4">
+                    <!-- Sample Event Row 1 -->
+                    <div class="event-row p-4 rounded-xl bg-campus-bg/60 border border-campus-border space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="event-label text-xs font-extrabold uppercase tracking-wider text-emerald-800">Event #1</span>
+                            <button type="button"
+                                    class="remove-event-btn inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-700 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                Remove
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                            <div class="md:col-span-5">
+                                <label class="block text-xs font-bold text-forest-900 mb-1">Event Title</label>
+                                <input type="text" name="upcoming_events[0][title]" placeholder="e.g. Annual Sports Meet 2026"
+                                       class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                            </div>
+
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-forest-900 mb-1">Event Date</label>
+                                <input type="date" name="upcoming_events[0][date]"
+                                       class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-forest-900 mb-1">Category</label>
+                                <select name="upcoming_events[0][category]"
+                                        class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                                    <option value="Academic">Academic</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Cultural">Cultural</option>
+                                    <option value="PTM">PTM / Meeting</option>
+                                    <option value="Holiday">Holiday</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-forest-900 mb-1">Time / Venue</label>
+                                <input type="text" name="upcoming_events[0][venue]" placeholder="e.g. 9:00 AM • School Ground"
+                                       class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                            </div>
+
+                            <div class="md:col-span-8">
+                                <label class="block text-xs font-bold text-forest-900 mb-1">Short Note (Optional)</label>
+                                <input type="text" name="upcoming_events[0][description]" placeholder="Brief details for parents &amp; students..."
+                                       class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Footer Bar -->
             <div class="px-6 py-4 bg-campus-bg/40 border-t border-campus-border flex items-center justify-end">
                 <button type="submit"
@@ -210,7 +318,7 @@
     </div>
 </div>
 
-<!-- Minimal JS: Tabs + Logo Preview -->
+<!-- Minimal JS: Tabs + Logo Preview + Upcoming Events Repeater -->
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         // Tab switching
@@ -243,6 +351,81 @@
             logoPreview.src = objectUrl;
             logoPreview.classList.remove('hidden');
             logoPlaceholder.classList.add('hidden');
+        });
+
+        // Upcoming Events Repeater
+        const eventsList = document.getElementById('eventsList');
+        const addEventBtn = document.getElementById('addEventBtn');
+
+        const reindexEvents = () => {
+            eventsList.querySelectorAll('.event-row').forEach((row, index) => {
+                const label = row.querySelector('.event-label');
+                if (label) label.textContent = `Event #${index + 1}`;
+
+                row.querySelectorAll('input, select').forEach(field => {
+                    field.name = field.name.replace(/upcoming_events\[\d+\]/, `upcoming_events[${index}]`);
+                });
+            });
+        };
+
+        addEventBtn?.addEventListener('click', () => {
+            const index = eventsList.querySelectorAll('.event-row').length;
+            const row = document.createElement('div');
+            row.className = 'event-row p-4 rounded-xl bg-campus-bg/60 border border-campus-border space-y-3';
+            row.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="event-label text-xs font-extrabold uppercase tracking-wider text-emerald-800">Event #${index + 1}</span>
+                    <button type="button"
+                            class="remove-event-btn inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-700 cursor-pointer">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        Remove
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="md:col-span-5">
+                        <label class="block text-xs font-bold text-forest-900 mb-1">Event Title</label>
+                        <input type="text" name="upcoming_events[${index}][title]" placeholder="e.g. Parent-Teacher Meeting"
+                               class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-bold text-forest-900 mb-1">Event Date</label>
+                        <input type="date" name="upcoming_events[${index}][date]"
+                               class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-forest-900 mb-1">Category</label>
+                        <select name="upcoming_events[${index}][category]"
+                                class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                            <option value="Academic">Academic</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="PTM">PTM / Meeting</option>
+                            <option value="Holiday">Holiday</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-forest-900 mb-1">Time / Venue</label>
+                        <input type="text" name="upcoming_events[${index}][venue]" placeholder="e.g. 9:00 AM • Auditorium"
+                               class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-xs font-bold text-forest-900 mb-1">Short Note (Optional)</label>
+                        <input type="text" name="upcoming_events[${index}][description]" placeholder="Brief details for parents &amp; students..."
+                               class="w-full rounded-xl bg-white border border-campus-border px-3.5 py-2 text-sm text-forest-900 focus:outline-none focus:border-emerald-600 transition">
+                    </div>
+                </div>
+            `;
+            eventsList.appendChild(row);
+            if (window.lucide) lucide.createIcons();
+        });
+
+        eventsList?.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('.remove-event-btn');
+            if (!removeBtn) return;
+            removeBtn.closest('.event-row')?.remove();
+            reindexEvents();
         });
 
         if (window.lucide) lucide.createIcons();
