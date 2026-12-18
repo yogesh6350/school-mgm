@@ -146,7 +146,7 @@
     </div>
 </section>
 
-<!-- ==================== 3D INTERACTIVE FACILITIES ==================== -->
+<!-- ==================== CRISP 3D ELEVATION FACILITIES ==================== -->
 <section id="facilities" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14">
@@ -157,61 +157,53 @@
                 Modern Facilities Built for Holistic Growth
             </h2>
             <p class="text-stone-600 mt-3">
-                Hover over each card to experience our interactive campus highlights designed for curious young minds.
+                Explore our interactive campus highlights designed to inspire curious young minds.
             </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 perspective-1000">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Facility 1 -->
-            <div class="tilt-card js-tilt bg-white rounded-2xl p-6 border border-campus-border">
-                <div class="tilt-inner">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5 shadow-inner">
-                        <i data-lucide="cpu" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-forest-900 mb-2">STEM & Robotics Lab</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">
-                        Hands-on coding, 3D printing, and AI robotics labs that prepare students for future tech careers.
-                    </p>
+            <div class="group bg-white rounded-2xl p-6 border border-campus-border shadow-[0_12px_28px_-12px_rgba(20,56,43,0.10),0_5px_0_#E7E2D8] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-emerald-300 hover:shadow-[0_20px_38px_-14px_rgba(20,56,43,0.18),0_8px_0_#D8D2C5]">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5 shadow-inner transition-transform duration-200 group-hover:-translate-y-0.5">
+                    <i data-lucide="cpu" class="w-7 h-7"></i>
                 </div>
+                <h3 class="text-lg font-extrabold text-forest-900 mb-2">STEM &amp; Robotics Lab</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">
+                    Hands-on coding, 3D printing, and AI robotics labs that prepare students for future tech careers.
+                </p>
             </div>
 
             <!-- Facility 2 -->
-            <div class="tilt-card js-tilt bg-white rounded-2xl p-6 border border-campus-border">
-                <div class="tilt-inner">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 shadow-inner">
-                        <i data-lucide="book-open" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-forest-900 mb-2">Digital Library</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">
-                        25,000+ physical books, e-journals, and quiet reading zones encouraging lifelong reading habits.
-                    </p>
+            <div class="group bg-white rounded-2xl p-6 border border-campus-border shadow-[0_12px_28px_-12px_rgba(20,56,43,0.10),0_5px_0_#E7E2D8] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-amber-300 hover:shadow-[0_20px_38px_-14px_rgba(20,56,43,0.18),0_8px_0_#D8D2C5]">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 shadow-inner transition-transform duration-200 group-hover:-translate-y-0.5">
+                    <i data-lucide="book-open" class="w-7 h-7"></i>
                 </div>
+                <h3 class="text-lg font-extrabold text-forest-900 mb-2">Digital Library</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">
+                    25,000+ physical books, e-journals, and quiet reading zones encouraging lifelong reading habits.
+                </p>
             </div>
 
             <!-- Facility 3 -->
-            <div class="tilt-card js-tilt bg-white rounded-2xl p-6 border border-campus-border">
-                <div class="tilt-inner">
-                    <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-5 shadow-inner">
-                        <i data-lucide="medal" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-forest-900 mb-2">Sports Academy</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">
-                        Cricket pitch, basketball courts, skating rink, and certified coaches for state-level training.
-                    </p>
+            <div class="group bg-white rounded-2xl p-6 border border-campus-border shadow-[0_12px_28px_-12px_rgba(20,56,43,0.10),0_5px_0_#E7E2D8] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-teal-300 hover:shadow-[0_20px_38px_-14px_rgba(20,56,43,0.18),0_8px_0_#D8D2C5]">
+                <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-5 shadow-inner transition-transform duration-200 group-hover:-translate-y-0.5">
+                    <i data-lucide="medal" class="w-7 h-7"></i>
                 </div>
+                <h3 class="text-lg font-extrabold text-forest-900 mb-2">Sports Academy</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">
+                    Cricket pitch, basketball courts, skating rink, and certified coaches for state-level training.
+                </p>
             </div>
 
             <!-- Facility 4 -->
-            <div class="tilt-card js-tilt bg-white rounded-2xl p-6 border border-campus-border">
-                <div class="tilt-inner">
-                    <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-5 shadow-inner">
-                        <i data-lucide="shield" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-forest-900 mb-2">Safe Smart Campus</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">
-                        24/7 CCTV coverage, RFID attendance alerts to parents, and GPS-tracked AC school buses.
-                    </p>
+            <div class="group bg-white rounded-2xl p-6 border border-campus-border shadow-[0_12px_28px_-12px_rgba(20,56,43,0.10),0_5px_0_#E7E2D8] transition-all duration-200 ease-out hover:-translate-y-1.5 hover:border-rose-300 hover:shadow-[0_20px_38px_-14px_rgba(20,56,43,0.18),0_8px_0_#D8D2C5]">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-5 shadow-inner transition-transform duration-200 group-hover:-translate-y-0.5">
+                    <i data-lucide="shield" class="w-7 h-7"></i>
                 </div>
+                <h3 class="text-lg font-extrabold text-forest-900 mb-2">Safe Smart Campus</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">
+                    24/7 CCTV coverage, RFID attendance alerts to parents, and GPS-tracked AC school buses.
+                </p>
             </div>
         </div>
     </div>
@@ -244,7 +236,7 @@
                             <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">
                                 Nursery – Class V
                             </span>
-                            <h3 class="text-2xl font-extrabold text-forest-900 mt-4">Foundational & Primary Wing</h3>
+                            <h3 class="text-2xl font-extrabold text-forest-900 mt-4">Foundational &amp; Primary Wing</h3>
                             <p class="text-sm text-stone-600 mt-3 leading-relaxed">
                                 Activity-based learning focused on curiosity, phonics, numeracy, art, and joyful classroom discovery.
                             </p>
@@ -260,8 +252,8 @@
                             <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Primary Highlights</p>
                             <h4 class="text-xl font-extrabold mt-1">Key Focus Areas</h4>
                             <ul class="mt-4 space-y-2.5 text-sm text-emerald-100">
-                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> English, Hindi & Mental Maths</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Storytelling, Music & Art Studio</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> English, Hindi &amp; Mental Maths</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Storytelling, Music &amp; Art Studio</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> 1:18 Teacher-Student Ratio</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> No Heavy Bag Policy</li>
                             </ul>
@@ -298,10 +290,10 @@
                             <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Middle School Highlights</p>
                             <h4 class="text-xl font-extrabold mt-1">Key Focus Areas</h4>
                             <ul class="mt-4 space-y-2.5 text-sm text-emerald-100">
-                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Science, Maths & Social Studies</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Python & Robotics Foundation</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Olympiad & NTSE Prep Clubs</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Debate, Drama & Sports Houses</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Science, Maths &amp; Social Studies</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Python &amp; Robotics Foundation</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Olympiad &amp; NTSE Prep Clubs</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Debate, Drama &amp; Sports Houses</li>
                             </ul>
                         </div>
                         <a href="#admissions" class="w-full text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm transition-colors">
@@ -322,7 +314,7 @@
                             </span>
                             <h3 class="text-2xl font-extrabold text-forest-900 mt-4">Senior Secondary Wing</h3>
                             <p class="text-sm text-stone-600 mt-3 leading-relaxed">
-                                Career-focused streams in Science, Commerce & Humanities with dedicated board & competitive exam mentoring.
+                                Career-focused streams in Science, Commerce &amp; Humanities with dedicated board &amp; competitive exam mentoring.
                             </p>
                         </div>
                         <div class="flex items-center justify-between pt-4 border-t border-campus-border text-xs font-bold text-emerald-700">
@@ -338,7 +330,7 @@
                             <ul class="mt-4 space-y-2.5 text-sm text-emerald-100">
                                 <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Science (PCM / PCB + CS)</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Commerce (Accounts, Eco, BST)</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Humanities & Career Counseling</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Humanities &amp; Career Counseling</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> JEE / NEET / CUET Support</li>
                             </ul>
                         </div>
@@ -362,7 +354,7 @@
                         Vibrant Campus Life
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
-                        Beyond Textbooks: Culture, Sports & Innovation
+                        Beyond Textbooks: Culture, Sports &amp; Innovation
                     </h2>
                     <p class="text-emerald-100/85 leading-relaxed">
                         From Jaipur’s inter-school science exhibitions to annual cultural fests and morning yoga assemblies, every student finds a stage to shine.
@@ -370,7 +362,7 @@
                     <div class="grid sm:grid-cols-3 gap-4 pt-2">
                         <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
                             <p class="text-2xl font-extrabold text-amber-300">18+</p>
-                            <p class="text-xs text-emerald-100 mt-1">Student Clubs & Societies</p>
+                            <p class="text-xs text-emerald-100 mt-1">Student Clubs &amp; Societies</p>
                         </div>
                         <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
                             <p class="text-2xl font-extrabold text-emerald-300">35+</p>
@@ -396,16 +388,16 @@
                         <div class="py-3.5">
                             <span class="text-[11px] font-bold text-amber-700 uppercase">Dec 05, 2026</span>
                             <p class="text-sm font-bold text-forest-900 mt-0.5">Admission Forms Open for Session 2026–27</p>
-                            <p class="text-xs text-stone-600 mt-0.5">Registration open for Nursery to Class IX & XI.</p>
+                            <p class="text-xs text-stone-600 mt-0.5">Registration open for Nursery to Class IX &amp; XI.</p>
                         </div>
                         <div class="py-3.5">
                             <span class="text-[11px] font-bold text-emerald-700 uppercase">Dec 14, 2026</span>
-                            <p class="text-sm font-bold text-forest-900 mt-0.5">Annual Science & Robotics Expo</p>
+                            <p class="text-sm font-bold text-forest-900 mt-0.5">Annual Science &amp; Robotics Expo</p>
                             <p class="text-xs text-stone-600 mt-0.5">Parents are invited to visit the main auditorium from 10 AM.</p>
                         </div>
                         <div class="pt-3.5">
                             <span class="text-[11px] font-bold text-stone-500 uppercase">Dec 22, 2026</span>
-                            <p class="text-sm font-bold text-forest-900 mt-0.5">Winter Sports Meet & Parent-Teacher Meet</p>
+                            <p class="text-sm font-bold text-forest-900 mt-0.5">Winter Sports Meet &amp; Parent-Teacher Meet</p>
                             <p class="text-xs text-stone-600 mt-0.5">Schedule available on the campus notice board.</p>
                         </div>
                     </div>
@@ -472,12 +464,12 @@
                     <div class="grid sm:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Student Name</label>
-                            <input type="text" name="name" placeholder="e.g. Aarav Sharma"
+                            <input type="text" name="name" required placeholder="e.g. Aarav Sharma"
                                 class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Parent / Guardian Name</label>
-                            <input type="text" required placeholder="e.g. Rajesh Sharma"
+                            <input type="text" name="parent_name" required placeholder="e.g. Rajesh Sharma"
                                 class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         </div>
                     </div>
@@ -485,12 +477,12 @@
                     <div class="grid sm:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Phone Number</label>
-                            <input type="tel" name="phone" placeholder="+91 98XXX XXXXX"
+                            <input type="tel" name="phone" required placeholder="+91 98XXX XXXXX"
                                 class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5">Applying For Class</label>
-                            <select name="class" class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
+                            <select name="class" required class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
                                 <option value="">Select Class</option>
                                 <option>Nursery / KG</option>
                                 <option>Class I – V (Primary)</option>
@@ -507,7 +499,7 @@
                             class="w-full px-4 py-3 rounded-xl bg-campus-bg/60 border border-campus-border text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition"></textarea>
                     </div>
 
-                    <button type="submit" class="btn-3d w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base flex items-center justify-center gap-2">
+                    <button type="submit" class="btn-3d w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
                         <i data-lucide="send" class="w-4 h-4"></i>
                         Submit Admission Enquiry
                     </button>
@@ -523,4 +515,3 @@
     </div>
 </section>
 @endsection
-

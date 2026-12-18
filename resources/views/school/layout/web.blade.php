@@ -193,7 +193,7 @@
                     </a>
                     @foreach(getPage() as $page)
                         <a href="{{ route('page', $page->slug) }}"
-                            class="px-4 py-2 rounded-xl border transition-all {{ request()->is('contact') ? 'bg-white text-emerald-800 shadow-sm border-campus-border/80' : 'bg-white/55 text-stone-700 border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm' }}">
+                            class="px-4 py-2 rounded-xl border transition-all {{ request()->is('page/' . $page->slug) ? 'bg-white text-emerald-800 shadow-sm border-campus-border/80' : 'bg-white/55 text-stone-700 border-campus-border/60 hover:bg-white hover:text-emerald-800 hover:shadow-sm' }}">
                             {{$page->title}}
                         </a>
                     @endforeach
@@ -262,6 +262,9 @@
                     <h4 class="text-sm font-bold text-white mb-4">Quick Links</h4>
                     <ul class="space-y-2.5 text-xs font-medium">
                         <li><a href="/" class="hover:text-white transition">Home</a></li>
+                        @foreach(getPage('footer') as $page)
+                            <li><a href="" class="hover:text-white transition">{{$page->title}}</a></li>
+                        @endforeach
                         <li><a href="/contact" class="hover:text-white transition">Contact Us</a></li>
                     </ul>
                 </div>
